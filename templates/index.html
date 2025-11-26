@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>DEMO BY PKUNAKA</h1>
+
+    <div class="sidebar">
+        <h2>My Trees</h2>
+        <div class="instructions">
+            <h4>How to Use:</h4>
+            <ol>
+                <li>Create a new tree using the form below.</li>
+                <li>Select the tree from the list.</li>
+                <li>Add nodes using the edit panel on the right.</li>
+            </ol>
+        </div>
+        <ul id="tree-list"></ul>
+        <form id="add-tree-form">
+            <input type="text" id="new-tree-name" placeholder="New tree name..." required>
+            <button type="submit">Add Tree</button>
+        </form>
+        <a href="https://pkunaka1engineer.me/" target="_blank" class="website-link">VIEW MY WEBSITE</a>
+    </div>
+
+    <div class="main-content">
+        <button id="toggle-panel-btn">Toggle Edit Panel</button>
+        <div class="container">
+            <div id="tree-container">
+                <p>Select a tree from the left to get started.</p>
+            </div>
+
+            <div class="form-container" style="display: none;">
+                <h2 id="current-tree-name"></h2>
+                <h3>Add a New Node</h3>
+                <form id="add-node-form">
+                    <label for="node-name">Node Name:</label>
+                    <input type="text" id="node-name" name="name" required>
+
+                    <label for="parent-node">Parent Node:</label>
+                    <select id="parent-node" name="parent_id">
+                        <option value="null">None (Root)</option>
+                    </select>
+
+                    <button type="submit">Add Node</button>
+                    <button type="button" id="clear-tree-btn">Clear Tree</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>DONE BY PKUNAKA</p>
+    </footer>
+    
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

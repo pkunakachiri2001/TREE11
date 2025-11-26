@@ -1,0 +1,175 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f4f4f9;
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #fff;
+    border-right: 1px solid #ccc;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    margin-top: 0;
+    color: #ecf0f1;
+    text-align: center;
+}
+
+.instructions {
+    background-color: #34495e;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    color: #ecf0f1;
+}
+
+.instructions h4 {
+    margin: 0 0 5px 0;
+    border-bottom: 1px solid #4a627a;
+    padding-bottom: 5px;
+}
+
+.instructions ol {
+    padding-left: 20px;
+    margin: 0;
+    font-size: 14px;
+}
+
+#tree-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+#tree-list li {
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#tree-list li:hover {
+    background-color: #eee;
+}
+
+#tree-list li.active-tree {
+    background-color: #007bff;
+    color: white;
+}
+
+#add-tree-form input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+#add-tree-form button {
+    width: 100%;
+    padding: 8px;
+}
+
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    position: relative;
+}
+
+#toggle-panel-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px 12px;
+    background-color: #95a5a6;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+#toggle-panel-btn:hover {
+    background-color: #7f8c8d;
+}
+
+body.edit-panel-hidden .form-container {
+    display: none;
+}
+
+body.edit-panel-hidden .container {
+    display: block;
+}
+
+body.edit-panel-hidden #tree-container {
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+#tree-container {
+    min-width: 600px;
+    min-height: 400px;
+}
+.node {
+    cursor: pointer;
+    fill: #2c3e50;
+}
+
+.node circle {
+    stroke: #3498db;
+    stroke-width: 2px;
+}
+
+.node text {
+    font: 12px sans-serif;
+    fill: #333;
+}
+
+.link {
+    fill: none;
+    stroke: #95a5a6;
+    stroke-width: 1.5px;
+}
+.form-container {
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 5px;
+    height: fit-content;
+    background-color: #fff;
+}
+
+.form-container h2 {
+    margin-top: 0;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-container input,
+.form-container select,
+.form-container button {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 290px;
+    padding: 10px;
+    font-size: 12px;
+    color: #888;
+}
