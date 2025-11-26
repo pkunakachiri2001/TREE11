@@ -173,3 +173,65 @@ footer {
     font-size: 12px;
     color: #888;
 }
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        overflow-y: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+    }
+    
+    .main-content {
+        width: 100%;
+        padding: 10px;
+    }
+    
+    #tree-container {
+        min-width: 100%;
+        overflow-x: auto;
+    }
+    
+    #toggle-panel-btn {
+        top: 10px;
+        right: 10px;
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+    
+    .container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .form-container {
+        width: 100%;
+        position: relative;
+    }
+    
+    footer {
+        position: relative;
+        left: 0;
+        text-align: center;
+        margin-top: 20px;
+    }
+    
+    .sidebar h2 {
+        font-size: 18px;
+    }
+    
+    .instructions h4 {
+        font-size: 14px;
+    }
+    
+    .instructions ol {
+        font-size: 12px;
+    }
+}
