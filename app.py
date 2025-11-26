@@ -59,6 +59,13 @@ def clear_tree(tree_id):
     db.clear_all_nodes(tree_id)
     return jsonify({'status': 'success'}), 200
 
+@app.route('/api/download-database', methods=['GET'])
+def download_database():
+    from flask import send_file
+    import os
+    db_path = os.path.join(os.path.dirname(__file__), 'tree.db')
+    return send_file(db_path, as_attachment=True, download_name='tree.db')
+
 if __name__ == '__main__':
     db.init_db()
     app.run(debug=True)

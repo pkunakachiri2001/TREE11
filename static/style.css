@@ -40,6 +40,30 @@ body {
     font-size: 14px;
 }
 
+.admin-section {
+    margin-top: 20px;
+}
+
+#admin-trigger {
+    height: 30px;
+    cursor: pointer;
+    outline: none;
+}
+
+#download-db-btn {
+    width: 100%;
+    padding: 8px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#download-db-btn:hover {
+    background-color: #229954;
+}
+
 #tree-list {
     list-style: none;
     padding: 0;

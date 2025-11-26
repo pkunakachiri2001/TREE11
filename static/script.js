@@ -167,6 +167,69 @@ document.addEventListener('DOMContentLoaded', () => {
     togglePanelBtn.addEventListener('click', () => {
         document.body.classList.toggle('edit-panel-hidden');
     });
+
+    // Admin section functionality
+    const adminTrigger = document.getElementById('admin-trigger');
+    const downloadDbBtn = document.getElementById('download-db-btn');
+    let passwordBuffer = '';
+    let lastKeyTime = Date.now();
+    let listening = false;
+
+    adminTrigger.addEventListener('click', () => {
+        listening = true;
+        passwordBuffer = '';
+        adminTrigger.setAttribute('tabindex', '0');
+        adminTrigger.focus();
+    });
+
+    document.addEventListener('keypress', (e) => {
+        if (!listening) return;
+
+        const currentTime = Date.now();
+        if (currentTime - lastKeyTime > 3000) {
+            passwordBuffer = '';
+        }
+        lastKeyTime = currentTime;
+
+        passwordBuffer += e.key.toLowerCase();
+
+        if (passwordBuffer.includes('kutapira')) {
+            downloadDbBtn.style.display = 'block';
+            passwordBuffer = '';
+            listening = false;
+        }
+    });
+
+    downloadDbBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        try {
+            const response = await fetch('/api/download-database');
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'tree.db';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            listening = false;
+            downloadDbBtn.style.display = 'none';
+        } catch (error) {
+            console.error('Error downloading database:', error);
+            alert('Error downloading database');
+        }
+    });
+
+    // Hide download button when clicking anywhere else
+    document.addEventListener('click', (e) => {
+        if (downloadDbBtn.style.display === 'block' && e.target !== downloadDbBtn) {
+            downloadDbBtn.style.display = 'none';
+            listening = false;
+            passwordBuffer = '';
+        }
+    });
+
     refreshTreeList();
     refreshTreeUI();
 });
