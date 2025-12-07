@@ -1,4 +1,6 @@
 # Multi-Tree Builder
+<img width="1335" height="692" alt="image" src="https://github.com/user-attachments/assets/a75b2805-cae6-4c0f-85b4-236acebc7901" />
+
 
 A simple, interactive web application for creating and managing multiple hierarchical tree structures. Built with Python, Flask, and SQLite on the backend, and vanilla HTML, CSS, and JavaScript on the frontend.
 
@@ -40,6 +42,8 @@ To run this application on your local machine, follow these steps:
     The application will start, and it will automatically create and initialize the `tree.db` database file.
 
 5.  **View in browser**: Open your web browser and navigate to `http://127.0.0.1:5000`.
+   <img width="1353" height="640" alt="image" src="https://github.com/user-attachments/assets/5a2bd995-62ac-4f6c-bc94-1179d65f086b" />
+
 
 ## Deployment on Render
 
